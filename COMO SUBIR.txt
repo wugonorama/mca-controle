@@ -1,0 +1,28 @@
+MCA CONTROLE - como deixar o app no ar (3 minutos)
+
+1. Entre em github.com e faca uma conta, se ainda nao tiver.
+
+2. Clique no + no canto de cima, direita, e escolha "New repository".
+   - Repository name: mca-controle
+   - Deixe em Public
+   - Clique em "Create repository"
+
+3. Na tela que abrir, clique em "uploading an existing file".
+   Arraste TODOS os arquivos desta pasta (os 10) para dentro da janela.
+   Clique em "Commit changes".
+
+4. No menu de cima do repositorio, clique em "Settings".
+   Na coluna da esquerda, clique em "Pages".
+   Em "Branch", escolha "main" e a pasta "/ (root)". Clique em "Save".
+
+5. Espere 1 ou 2 minutos e recarregue essa pagina de Settings > Pages.
+   Vai aparecer o endereco, mais ou menos assim:
+   https://SEUNOME.github.io/mca-controle/
+
+   Esse e o link do app. E ele que voce manda no WhatsApp.
+
+6. Me mande esse link que eu confiro se ficou tudo certo.
+
+IMPORTANTE
+Nao apague nem renomeie nenhum arquivo. O manifest.json e o sw.js sao
+o que fazem o celular oferecer "Instalar aplicativo".

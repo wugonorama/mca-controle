@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>MCA Controle</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fcd405">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MCA Controle">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icone-192.png">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fcd405; }
+  #quadro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  #abertura { position: fixed; inset: 0; background: #fcd405; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; transition: opacity .45s; z-index: 2; }
+  #abertura img { width: 108px; height: 108px; border-radius: 24px; box-shadow: 0 8px 26px rgba(0,0,0,.18); }
+  #abertura p { margin: 0; font: 600 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #141414; }
+  #abertura.sai { opacity: 0; pointer-events: none; }
+  #erro { display: none; position: fixed; inset: 0; z-index: 3; background: #fcd405; padding: 34px 26px;
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #141414; }
+  #erro h1 { font-size: 20px; margin: 0 0 10px }
+  #erro a { display: inline-block; margin-top: 18px; background: #141414; color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 12px; font-weight: 600 }
+</style>
+</head>
+<body>
+
+<div id="abertura"><img src="icone-192.png" alt=""><p>MCA Controle</p></div>
+
+<div id="erro">
+  <h1>Não consegui abrir o sistema</h1>
+  <p>Pode ser a internet do celular, ou o sistema estar sendo atualizado neste momento. Espere um minuto e abra de novo.</p>
+  <p>Se continuar assim, chame o Lucas.</p>
+  <a id="direto" href="#" target="_blank" rel="noopener">Abrir pelo navegador</a>
+</div>
+
+<iframe id="quadro"
+  src="https://script.google.com/macros/s/AKfycbxgNRp0MkWD-7GwoLc7uch8RCXAUtDiIvoKSYTFZnGc0Q1COw67KxMtwxG7sSqo_ddN/exec"
+  title="MCA Controle"
+  allow="camera; microphone; clipboard-write; fullscreen"
+  allowfullscreen></iframe>
+
+<script>
+(function () {
+  var ENDERECO = 'https://script.google.com/macros/s/AKfycbxgNRp0MkWD-7GwoLc7uch8RCXAUtDiIvoKSYTFZnGc0Q1COw67KxMtwxG7sSqo_ddN/exec';
+  var q = document.getElementById('quadro'),
+      a = document.getElementById('abertura'),
+      e = document.getElementById('erro'),
+      carregou = false;
+
+  document.getElementById('direto').href = ENDERECO;
+
+  q.addEventListener('load', function () {
+    carregou = true;
+    setTimeout(function () { a.className = 'sai'; }, 260);
+  });
+
+  function falhou() { if (carregou) return; e.style.display = 'block'; a.className = 'sai'; }
+
+  /* a moldura não conta se deu certo ou errado quando o site é de outro endereço,
+     então perguntamos por fora: se nem a internet alcança o sistema, avisamos em vez
+     de deixar uma tela branca sem explicação nenhuma */
+  if (window.fetch) {
+    fetch(ENDERECO, { mode: 'no-cors', cache: 'no-store' }).catch(function () { setTimeout(falhou, 1200); });
+  }
+  setTimeout(function () { if (!carregou) falhou(); }, 25000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* sem ele o app ainda abre */ });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
